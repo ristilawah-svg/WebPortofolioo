@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aplikasi To-Do List</title>
+  <link rel="stylesheet" href="../demo.css">
+  <style>
+    h1 { margin-bottom: .2rem; } #count { color: var(--muted); margin-bottom: 1rem; }
+    form { display: flex; gap: .6rem; margin-bottom: 1rem; } form input { flex: 1; }
+    .tabs { display: flex; gap: .5rem; margin-bottom: 1rem; }
+    .tab { border: 1px solid var(--b200); background: #fff; color: var(--b700); border-radius: 999px; padding: .3rem 1rem; font: inherit; cursor: pointer; }
+    .tab.active { background: var(--b500); border-color: var(--b500); color: #fff; }
+    ul { list-style: none; padding: 0; display: grid; gap: .6rem; }
+    li { display: flex; align-items: center; gap: .8rem; padding: .8rem 1rem; border: 1px solid var(--b100); border-radius: 12px; }
+    li input { width: 20px; height: 20px; padding: 0; accent-color: var(--b500); }
+    li span { flex: 1; } li.done span { text-decoration: line-through; color: var(--muted); }
+    li button { border: 0; background: none; color: #d9534f; font-size: 1.2rem; cursor: pointer; }
+    .empty { text-align: center; color: var(--muted); padding: 1rem; }
+  </style>
+</head>
+<body>
+  <header class="topbar"><a href="../../index.html#projects" target="_top">&larr; Kembali ke portofolio</a><span>Aplikasi To-Do List</span></header>
+  <main class="wrap"><div class="card">
+    <h1>To-Do List</h1>
+    <p id="count"></p>
+    <form id="form"><input id="task" placeholder="Tulis tugas baru..." maxlength="80" required><button class="btn">Tambah</button></form>
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-f="all">Semua</button><button class="tab" data-f="active">Aktif</button><button class="tab" data-f="done">Selesai</button>
+    </div>
+    <ul id="list"></ul>
+  </div></main>
+  <script>
+    const KEY = 'demo_todo';
+    const seed = () => [
+      { t: 'Mengerjakan tugas Pemrograman Web', d: true },
+      { t: 'Belajar JavaScript DOM', d: false },
+      { t: 'Upload project ke GitHub', d: false },
+      { t: 'Kerjakan laporan praktikum', d: false }
+    ];
+    let tasks, filter = 'all';
+    try { tasks = JSON.parse(localStorage.getItem(KEY)) || seed(); } catch { tasks = seed(); }
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(tasks)); } catch {} };
+
+    function render() {
+      const list = document.getElementById('list');
+      list.innerHTML = '';
+      const shown = tasks.map((t, i) => ({ ...t, i })).filter(t => filter === 'all' || (filter === 'done') === t.d);
+      if (!shown.length) list.innerHTML = '<li class="empty">Tidak ada tugas.</li>';
+      shown.forEach(t => {
+        const li = document.createElement('li'); li.className = t.d ? 'done' : '';
+        const cb = Object.assign(document.createElement('input'), { type: 'checkbox', checked: t.d });
+        cb.onchange = () => { tasks[t.i].d = cb.checked; save(); render(); };
+        const sp = document.createElement('span'); sp.textContent = t.t;
+        const del = document.createElement('button'); del.textContent = '\u00d7'; del.setAttribute('aria-label', 'Hapus tugas');
+        del.onclick = () => { tasks.splice(t.i, 1); save(); render(); };
+        li.append(cb, sp, del); list.append(li);
+      });
+      const left = tasks.filter(t => !t.d).length;
+      document.getElementById('count').textContent = left + ' tugas belum selesai dari ' + tasks.length;
+    }
+    document.getElementById('form').onsubmit = e => {
+      e.preventDefault();
+      const input = document.getElementById('task');
+      tasks.push({ t: input.value.trim(), d: false }); input.value = ''; save(); render();
+    };
+    document.getElementById('tabs').onclick = e => {
+      const b = e.target.closest('.tab'); if (!b) return;
+      filter = b.dataset.f;
+      document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x === b));
+      render();
+    };
+    render();
+  </script>
+</body>
+</html>
