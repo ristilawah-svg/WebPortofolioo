@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Desain Aplikasi Mobile - BelajarKu</title>
+  <link rel="stylesheet" href="../demo.css">
+  <style>
+    .stage { display: grid; place-items: center; padding: 1.2rem 0; }
+    .phone { width: 300px; height: 540px; background: #fff; border: 8px solid var(--ink); border-radius: 36px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 20px 40px rgba(31,51,84,.25); }
+    .screen { flex: 1; overflow-y: auto; padding: 1rem; display: none; } .screen.active { display: block; }
+    .hi { color: var(--muted); font-size: .8rem; } h1 { font-size: 1.25rem; margin-bottom: .8rem; }
+    .hero-card { background: linear-gradient(135deg, var(--b500), var(--b400)); color: #fff; border-radius: 16px; padding: 1rem; margin-bottom: 1rem; }
+    .bar { height: 8px; background: rgba(255,255,255,.35); border-radius: 8px; margin: .5rem 0 .3rem; } .bar i { display: block; height: 100%; width: 68%; background: #fff; border-radius: 8px; }
+    h3 { font-size: .95rem; margin: .8rem 0 .5rem; }
+    .course { display: flex; gap: .7rem; align-items: center; padding: .7rem; border: 1px solid var(--b100); border-radius: 12px; margin-bottom: .5rem; font-size: .85rem; }
+    .dot { width: 34px; height: 34px; border-radius: 10px; background: var(--b100); color: var(--b500); display: grid; place-items: center; font-weight: 700; }
+    .day { background: var(--b50); border-radius: 12px; padding: .7rem; margin-bottom: .5rem; font-size: .85rem; } .day b { color: var(--b700); }
+    .avatar { width: 70px; height: 70px; border-radius: 50%; background: var(--b200); margin: .5rem auto; display: grid; place-items: center; font-size: 1.6rem; font-weight: 700; color: var(--b700); }
+    .center { text-align: center; }
+    .tabbar { display: flex; border-top: 1px solid var(--b100); } .tabbar button { flex: 1; border: 0; background: #fff; padding: .7rem 0; font: inherit; font-size: .8rem; color: var(--muted); cursor: pointer; }
+    .tabbar button.active { color: var(--b500); font-weight: 700; box-shadow: inset 0 3px 0 var(--b500); }
+  </style>
+</head>
+<body>
+  <header class="topbar"><a href="../../index.html#projects" target="_top">&larr; Kembali ke portofolio</a><span>Desain UI: BelajarKu</span></header>
+  <div class="stage"><div class="phone">
+    <section class="screen active" id="s-home">
+      <p class="hi">Selamat belajar,</p><h1>Ristilawah</h1>
+      <div class="hero-card"><small>Progres semester ini</small><div style="font-size:1.6rem;font-weight:700">68%</div><div class="bar"><i></i></div><small>17 dari 25 materi selesai</small></div>
+      <h3>Mata kuliah</h3>
+      <div class="course"><span class="dot">W</span><span><b>Pemrograman Web 1</b><br>Bab 6 &middot; JavaScript</span></div>
+      <div class="course"><span class="dot">B</span><span><b>Basis Data</b><br>Bab 4 &middot; Normalisasi</span></div>
+      <div class="course"><span class="dot">A</span><span><b>Analisis Sistem</b><br>Bab 5 &middot; UML</span></div>
+    </section>
+    <section class="screen" id="s-jadwal"><h1>Jadwal minggu ini</h1>
+      <div class="day"><b>Senin</b><br>08.00 Pemrograman Web 1</div><div class="day"><b>Selasa</b><br>10.00 Basis Data</div>
+      <div class="day"><b>Rabu</b><br>13.00 Analisis Sistem</div><div class="day"><b>Jumat</b><br>Batas kumpul tugas</div></section>
+    <section class="screen center" id="s-profil"><h1>Profil</h1><div class="avatar">R</div><b>Ristilawah</b><p class="hi">Sistem Informasi</p>
+      <div class="day" style="margin-top:1rem">Total belajar<br><b>24 jam minggu ini</b></div></section>
+    <nav class="tabbar" id="tabbar">
+      <button class="active" data-s="s-home">Beranda</button><button data-s="s-jadwal">Jadwal</button><button data-s="s-profil">Profil</button>
+    </nav>
+  </div></div>
+  <script>
+    document.getElementById('tabbar').onclick = e => {
+      const b = e.target.closest('button'); if (!b) return;
+      document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === b.dataset.s));
+      document.querySelectorAll('#tabbar button').forEach(x => x.classList.toggle('active', x === b));
+    };
+  </script>
+</body>
+</html>
