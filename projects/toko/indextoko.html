@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Toko Online Sederhana</title>
+  <link rel="stylesheet" href="../demo.css">
+  <style>
+    .layout { display: grid; grid-template-columns: 1fr 300px; gap: 1.2rem; max-width: 1000px; margin: 1.5rem auto; padding: 0 1rem; align-items: start; }
+    @media (max-width: 780px) { .layout { grid-template-columns: 1fr; } }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1rem; }
+    .prod { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 24px rgba(74,134,224,.12); display: flex; flex-direction: column; }
+    .thumb { aspect-ratio: 4/3; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 1.1rem; }
+    .info { padding: .9rem; display: flex; flex-direction: column; gap: .3rem; flex: 1; } .info b { font-size: .98rem; } .info span { color: var(--b500); font-weight: 700; }
+    .info .btn { margin-top: auto; padding: .45rem; font-size: .9rem; }
+    .cart { position: sticky; top: 1rem; } .cart h2 { font-size: 1.1rem; margin-bottom: .8rem; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .5rem 0; border-bottom: 1px solid var(--b100); font-size: .9rem; }
+    .qty button { width: 26px; height: 26px; border: 1px solid var(--b200); background: #fff; border-radius: 8px; cursor: pointer; } .qty { white-space: nowrap; }
+    .total { display: flex; justify-content: space-between; font-weight: 700; margin: 1rem 0; } .empty { color: var(--muted); font-size: .9rem; }
+    #note { margin-top: .7rem; color: var(--b700); font-weight: 600; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <header class="topbar"><a href="../../index.html#projects" target="_top">&larr; Kembali ke portofolio</a><span>Toko Online Sederhana</span></header>
+  <div class="layout">
+    <main><div class="grid" id="grid"></div></main>
+    <aside class="card cart"><h2>Keranjang (<span id="n">0</span>)</h2><div id="items"></div>
+      <div class="total"><span>Total</span><span id="total">Rp 0</span></div>
+      <button class="btn" id="checkout" style="width:100%">Checkout</button><p id="note" role="status"></p></aside>
+  </div>
+  <script>
+    const products = [
+      { id: 1, name: 'Tas Ransel Kampus', price: 185000, color: '#4a86e0' }, { id: 2, name: 'Botol Minum 1L', price: 65000, color: '#6fa3ef' },
+      { id: 3, name: 'Buku Catatan A5', price: 28000, color: '#2c5aa0' }, { id: 4, name: 'Headset Nirkabel', price: 249000, color: '#5b9bd5' },
+      { id: 5, name: 'Mouse Ergonomis', price: 99000, color: '#3b6fb6' }, { id: 6, name: 'Lampu Meja LED', price: 120000, color: '#7fb0ee' }
+    ];
+    const cart = {}; const rp = n => 'Rp ' + n.toLocaleString('id-ID'); const $ = id => document.getElementById(id);
+    $('grid').innerHTML = products.map(p => `<article class="prod"><div class="thumb" style="background:${p.color}">${p.name.split(' ')[0]}</div>
+      <div class="info"><b>${p.name}</b><span>${rp(p.price)}</span><button class="btn" data-add="${p.id}">Tambah</button></div></article>`).join('');
+    function renderCart() {
+      const ids = Object.keys(cart); let total = 0, count = 0;
+      $('items').innerHTML = ids.length ? ids.map(id => {
+        const p = products.find(x => x.id == id), q = cart[id]; total += p.price * q; count += q;
+        return `<div class="row"><span>${p.name}<br><small>${rp(p.price)}</small></span><span class="qty"><button data-dec="${id}" aria-label="Kurangi">-</button> ${q} <button data-add="${id}" aria-label="Tambah">+</button></span></div>`;
+      }).join('') : '<p class="empty">Keranjang masih kosong.</p>';
+      $('total').textContent = rp(total); $('n').textContent = count;
+    }
+    document.addEventListener('click', e => {
+      const add = e.target.dataset.add, dec = e.target.dataset.dec;
+      if (add) { cart[add] = (cart[add] || 0) + 1; $('note').textContent = ''; }
+      if (dec) { cart[dec]--; if (cart[dec] <= 0) delete cart[dec]; }
+      if (add || dec) renderCart();
+    });
+    $('checkout').onclick = () => {
+      $('note').textContent = Object.keys(cart).length ? 'Pesanan diterima (demo). Terima kasih!' : 'Tambahkan produk dulu.';
+      if (Object.keys(cart).length) { for (const k in cart) delete cart[k]; renderCart(); }
+    };
+    renderCart();
+  </script>
+</body>
+</html>
