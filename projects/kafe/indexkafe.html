@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kopi Senja - Landing Page Kafe</title>
+  <link rel="stylesheet" href="../demo.css">
+  <style>
+    :root { --brown: #6b4423; --cream: #fbf3e8; --latte: #e9d5ba; --caramel: #c9854a; }
+    body { background: var(--cream); scroll-behavior: smooth; }
+    nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .6rem; padding: 1rem 5%; background: #fff; position: sticky; top: 0; z-index: 5; }
+    nav strong { color: var(--brown); font-size: 1.3rem; } nav div { display: flex; gap: 1.2rem; }
+    nav a { color: var(--brown); text-decoration: none; font-weight: 600; }
+    .back { background: var(--ink); text-align: center; padding: .4rem; font-size: .85rem; } .back a { color: #fff; text-decoration: none; }
+    .hero { padding: 5rem 5%; text-align: center; background: linear-gradient(135deg, var(--latte), var(--cream)); }
+    .hero h1 { font-size: clamp(2rem, 6vw, 3.4rem); color: var(--brown); } .hero p { max-width: 520px; margin: 1rem auto 1.6rem; color: #7d6650; }
+    .hero .btn, .res .btn { background: var(--caramel); } .hero .btn:hover, .res .btn:hover { background: var(--brown); }
+    section { padding: 3.5rem 5%; } h2 { color: var(--brown); text-align: center; margin-bottom: 2rem; }
+    .menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; max-width: 960px; margin: auto; }
+    .item { display: flex; justify-content: space-between; align-items: center; background: #fff; border-radius: 14px; padding: 1rem 1.2rem; box-shadow: 0 4px 14px rgba(107,68,35,.08); }
+    .item b { display: block; color: var(--brown); } .item small { color: #8a7560; } .price { color: var(--caramel); font-weight: 700; }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: .8rem; max-width: 960px; margin: auto; }
+    .gallery div { aspect-ratio: 4/3; border-radius: 14px; display: grid; place-items: center; color: #fff; font-weight: 600; }
+    .res { background: var(--latte); } .res form { max-width: 420px; margin: auto; display: grid; gap: .7rem; } #msg { text-align: center; color: var(--brown); font-weight: 600; margin-top: .8rem; }
+    footer { background: var(--brown); color: var(--latte); text-align: center; padding: 1.4rem; }
+  </style>
+</head>
+<body>
+  <div class="back"><a href="../../index.html#projects" target="_top">&larr; Kembali ke portofolio</a></div>
+  <nav><strong>Kopi Senja</strong><div><a href="#menu">Menu</a><a href="#galeri">Galeri</a><a href="#reservasi">Reservasi</a></div></nav>
+  <header class="hero">
+    <h1>Secangkir cerita di setiap senja</h1>
+    <p>Kopi pilihan, kue buatan sendiri, dan suasana hangat untuk belajar, bekerja, atau sekadar bersantai.</p>
+    <a class="btn" href="#menu" style="text-decoration:none;display:inline-block">Lihat menu</a>
+  </header>
+  <section id="menu"><h2>Menu favorit</h2><div class="menu" id="menu-list"></div></section>
+  <section id="galeri" style="background:#fff"><h2>Galeri</h2>
+    <div class="gallery">
+      <div style="background:#c9854a">Ruang utama</div><div style="background:#8b5e34">Bar kopi</div>
+      <div style="background:#a67c52">Teras</div><div style="background:#6b4423">Area belajar</div>
+    </div></section>
+  <section id="reservasi" class="res"><h2>Reservasi meja</h2>
+    <form id="rform"><input id="rn" placeholder="Nama Anda" required><input id="rd" type="date" required><input id="rp" type="number" min="1" max="12" placeholder="Jumlah orang" required><button class="btn">Pesan meja</button></form>
+    <p id="msg" role="status"></p></section>
+  <footer>Kopi Senja &middot; Jl. Contoh No. 1, Serang &middot; Buka 09.00 - 22.00</footer>
+  <script>
+    const menu = [['Kopi Susu Senja','Espresso, susu, gula aren',18000],['Americano','Espresso dan air panas',15000],['Matcha Latte','Matcha premium, susu',22000],['Croissant','Mentega, hangat dari oven',20000],['Roti Bakar Cokelat','Cokelat leleh, keju',16000],['Cheesecake','Lembut, saus stroberi',25000]];
+    document.getElementById('menu-list').innerHTML = menu.map(m =>
+      `<div class="item"><div><b>${m[0]}</b><small>${m[1]}</small></div><span class="price">Rp ${m[2].toLocaleString('id-ID')}</span></div>`).join('');
+    document.getElementById('rform').onsubmit = e => {
+      e.preventDefault();
+      document.getElementById('msg').textContent = 'Terima kasih, ' + document.getElementById('rn').value.trim() + '! Meja Anda sudah kami catat (demo).';
+      e.target.reset();
+    };
+  </script>
+</body>
+</html>
+
