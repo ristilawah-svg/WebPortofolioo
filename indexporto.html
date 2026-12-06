@@ -1,0 +1,324 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Website portofolio pribadi Ristilawah">
+
+    <title>Ristilawah | Portofolio</title>
+
+    <!-- Framework: Bootstrap 5 + Bootstrap Icons + Google Font -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+
+<body data-bs-spy="scroll" data-bs-target="#navMenu" data-bs-offset="90" tabindex="0">
+
+    <!-- ========== NAVBAR ========== -->
+    <nav class="navbar navbar-expand-lg fixed-top" id="navbar">
+        <div class="container">
+
+            <a class="navbar-brand" href="#home">
+                Portofolio<span>Saya</span>
+            </a>
+
+            <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navMenu"
+                aria-controls="navMenu"
+                aria-expanded="false"
+                aria-label="Buka menu">
+                <i class="bi bi-list fs-2"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">Tentang Saya</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#skills">Kemampuan</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#projects">Proyek</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Kontak</a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </nav>
+
+    <main>
+
+        <!-- ========== HOME ========== -->
+        <section id="home" class="hero">
+            <div class="container">
+                <div class="row align-items-center gy-5">
+
+                    <div class="col-lg-7 order-2 order-lg-1">
+                        <p class="hero-greeting">Halo, saya</p>
+
+                        <h1 class="hero-title">Ristilawah</h1>
+
+                        <p class="hero-role">
+                            Mahasiswa Sistem Informasi,
+                            <span id="typed-role"></span>
+                            <span class="cursor">|</span>
+                        </p>
+
+                        <p class="hero-text">
+                            Saya sedang belajar membangun website yang rapi, responsif, dan mudah digunakan.
+                            Lihat proyek-proyek yang sudah saya kerjakan di bawah ini.
+                        </p>
+
+                        <div class="d-flex flex-wrap gap-3">
+                            <a href="#projects" class="btn btn-primary-soft">Lihat Proyek</a>
+                            <a href="#contact" class="btn btn-outline-soft">Hubungi Saya</a>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5 order-1 order-lg-2 text-center">
+                        <div class="photo-frame">
+                            <!-- Foto profil: photoku.jpeg (satu folder dengan index.html) -->
+                            <img src="photoku.jpeg"
+                                alt="Foto profil Ristilawah"
+                                class="profile-photo"
+                                onerror="this.onerror=null;this.src='https://placehold.co/400x400/dbeafe/3b82f6?text=Foto+Anda'">
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== ABOUT ========== -->
+        <section id="about" class="section">
+            <div class="container">
+
+                <h2 class="section-title">Tentang Saya</h2>
+
+                <div class="row gy-4">
+
+                    <div class="col-lg-7">
+                        <p>
+                            Saya adalah mahasiswa <strong>Sistem Informasi</strong> di
+                            <strong>Universitas Pamulang Kampus Kota Serang</strong>.
+                            Saya tertarik pada bidang teknologi informasi, administrasi, pengelolaan data, dan pengembangan sistem informasi.
+                        </p>
+
+                        <p>Saya merupakan pribadi yang teliti, disiplin, bertanggung jawab, serta terbiasa bekerja secara rapi dan terstruktur. Saya memiliki kemampuan komunikasi yang baik, mampu bekerja secara individu maupun dalam tim, serta dapat beradaptasi dengan lingkungan dan situasi kerja yang baru.
+
+Selama menjalani perkuliahan, saya terus mengembangkan pengetahuan dan keterampilan dalam bidang teknologi informasi, khususnya pemrograman, pengolahan data, dan pengembangan website.
+                        </p>
+                    </div>
+
+                    <div class="col-lg-5">
+                        <ul class="info-list">
+
+                            <li>
+                                <i class="bi bi-person"></i>
+                                <span><b>Nama</b>Ristilawah</span>
+                            </li>
+
+                            <li>
+                                <i class="bi bi-calendar3"></i>
+                                <span><b>Lahir</b>10 Februari 2006</span>
+                            </li>
+
+                            <li>
+                                <i class="bi bi-mortarboard"></i>
+                                <span><b>Kampus</b>Universitas Pamulang</span>
+                            </li>
+
+                            <li>
+                                <i class="bi bi-geo-alt"></i>
+                                <span><b>Domisili</b>Kota Serang, Banten</span>
+                            </li>
+
+                            <li>
+                                <i class="bi bi-envelope"></i>
+                                <span><b>Email</b>ristilawah@gmail.com</span>
+                            </li>
+
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SKILLS ========== -->
+        <section id="skills" class="section section-alt">
+            <div class="container">
+
+                <h2 class="section-title">Kemampuan</h2>
+
+                <div class="row gy-4" id="skills-list">
+                    <!-- diisi oleh js/script.js -->
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ========== PROJECTS ========== -->
+        <section id="projects" class="section">
+            <div class="container">
+
+                <h2 class="section-title">Proyek &amp; Tugas Kuliah</h2>
+
+                <p class="mb-4">Kumpulan tugas dan proyek yang saya kerjakan selama perkuliahan.</p>
+
+                <div class="filter-bar"
+                    id="filter-bar"
+                    role="group"
+                    aria-label="Filter proyek">
+                </div>
+
+                <div class="row g-4" id="project-list">
+                    <!-- diisi oleh js/script.js -->
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ========== CONTACT ========== -->
+        <section id="contact" class="section section-alt">
+            <div class="container">
+
+                <h2 class="section-title">Kontak</h2>
+
+                <div class="row gy-4">
+
+                    <div class="col-lg-5">
+                        <p>
+                            Ada pertanyaan atau ingin berdiskusi?
+                            Kirim pesan lewat formulir atau hubungi saya langsung.
+                        </p>
+
+                        <ul class="info-list">
+
+                            <li>
+                                <i class="bi bi-envelope"></i>
+                                <span><b>Email</b> ristilawah@gmail.com</span>
+                            </li>
+
+                            <li>
+                                <i class="bi bi-whatsapp"></i>
+                                <span><b>WhatsApp</b> +62 831-0941-1766</span>
+                            </li>
+
+                            <li>
+                                <i class="bi bi-geo-alt"></i>
+                                <span><b>Lokasi</b> Kota Serang, Banten</span>
+                            </li>
+
+                        </ul>
+                    </div>
+
+                    <div class="col-lg-7">
+                        <form id="contact-form" class="contact-card" novalidate>
+
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Nama</label>
+                                <input type="text" class="form-control" id="name" required>
+                                <div class="invalid-feedback">Isi nama Anda.</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="email" required>
+                                <div class="invalid-feedback">Isi alamat email yang valid.</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="message" class="form-label">Pesan</label>
+                                <textarea class="form-control" id="message" rows="4" required minlength="10"></textarea>
+                                <div class="invalid-feedback">
+                                    Tulis pesan minimal 10 karakter.
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary-soft">
+                                Kirim pesan
+                            </button>
+
+                            <div id="form-status" class="mt-3" role="status"></div>
+
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+
+            <p class="mb-0">
+                &copy; <span id="year"></span> Ristilawah.
+                Dibuat untuk tugas Pemrograman Web 1.
+            </p>
+
+            <div class="social">
+                <a href="https://github.com/username" target="_blank" rel="noopener" aria-label="GitHub">
+                    <i class="bi bi-github"></i>
+                </a>
+
+                <a href="https://www.linkedin.com/feed/" target="_blank" rel="noopener" aria-label="LinkedIn">
+                    <i class="bi bi-linkedin"></i>
+                </a>
+
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
+                    <i class="bi bi-instagram"></i>
+                </a>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- ========== MODAL DETAIL PROYEK ========== -->
+    <div class="modal fade" id="projectDetail" tabindex="-1" aria-labelledby="pd-title" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+            <div class="modal-content">
+                <button type="button" class="btn-close detail-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                <img id="pd-img" class="detail-img" src="" alt="">
+                <div id="pd-preview-wrap" class="detail-preview d-none">
+                    <div class="detail-preview-bar"><i class="bi bi-play-circle"></i> Pratinjau langsung</div>
+                    <iframe id="pd-frame" title="Pratinjau proyek" src="about:blank"></iframe>
+                </div>
+                <div class="modal-body detail-body">
+                    <small id="pd-course" class="fw-semibold text-primary"></small>
+                    <h3 id="pd-title" class="fw-bold mt-1"></h3>
+                    <p id="pd-desc"></p>
+                    <div id="pd-tags" class="mb-3"></div>
+                    <div id="pd-links" class="d-flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tombol Kembali ke Atas -->
+    <button id="to-top" class="to-top" aria-label="Kembali ke atas">
+        <i class="bi bi-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript Bootstrap dan Script Utama -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+
+</body>
+</html>
