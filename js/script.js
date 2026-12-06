@@ -1,7 +1,3 @@
-/* ==========================================================
-   DATA — edit bagian ini untuk mengganti isi portofolio
-   ========================================================== */
-
 // Teks yang berganti-ganti di hero
 const roles = [
   'Pengembang Web',
